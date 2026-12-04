@@ -7,7 +7,7 @@
   <script src="../shared/theme.js"></script>
   <title>Adonai Card Game - Manual Completo</title>
   <meta name="description"
-    content="Manual completo de regras de Adonai Card Game com busca, índice navegável e assistente de regras." />
+    content="Faça perguntas sobre Adonai Card Game, confira as regras citadas e navegue pelo índice do manual completo." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -81,29 +81,19 @@
       <div class="container manual-heading reveal">
         <p class="eyebrow" data-pt="Manual completo" data-en="Complete rulebook">Manual completo</p>
         <h2 data-pt="Encontre a regra. Volte ao jogo." data-en="Find the rule. Return to play.">Encontre a regra. Volte ao jogo.</h2>
-        <p data-pt="Use a busca para localizar termos exatos ou faça uma pergunta para receber sugestões de seções relacionadas." data-en="Use search to locate exact terms or ask a question to receive suggestions for related sections.">Use a busca para localizar termos exatos ou faça uma pergunta para receber sugestões de seções relacionadas.</p>
+        <p data-pt="Pergunte sobre uma jogada e consulte as regras citadas na resposta." data-en="Ask a rules question in Portuguese and follow the references in the answer.">Pergunte sobre uma jogada e consulte as regras citadas na resposta.</p>
       </div>
 
       <div class="container manual-search-panel reveal" id="manualQuery">
-        <div class="manual-search-main">
-          <div class="manual-query-head">
-            <label for="manualSearch" data-pt="Consulta ao manual" data-en="Rulebook query">Consulta ao manual</label>
-            <div class="manual-mode-toggle" aria-label="Modo de consulta">
-              <button class="manual-mode-btn is-active" id="modeSearch" type="button" data-mode="search"
-                data-pt="Busca" data-en="Search">Busca</button>
-              <button class="manual-mode-btn" id="modeAsk" type="button" data-mode="ask"
-                data-pt="Pergunta" data-en="Ask">Pergunta</button>
-            </div>
-          </div>
+        <form id="ruleQuestionForm" class="manual-search-main">
+          <label for="ruleQuestion" data-pt="Pergunte ao manual" data-en="Ask the rulebook in Portuguese">Pergunte ao manual</label>
           <div class="manual-search-row">
-            <input id="manualSearch" type="search" placeholder="Busque ou pergunte sobre uma regra..."
-              data-pt="Busque ou pergunte sobre uma regra..."
-              data-en="Search or ask about a rule..." autocomplete="off" />
-            <button class="btn btn-secondary" id="askRules" type="button" data-pt="Consultar" data-en="Ask">Consultar</button>
-            <button class="btn btn-primary" id="clearSearch" type="button" data-pt="Limpar" data-en="Clear">Limpar</button>
+            <input id="ruleQuestion" type="text" required maxlength="350" autocomplete="off" placeholder="Com quantas cartas começo a partida?" />
+            <button class="btn btn-primary" id="askRules" type="submit" disabled data-pt="Responder" data-en="Answer">Responder</button>
           </div>
-          <p id="manualSummary">Carregando regras...</p>
-        </div>
+          <div class="question-examples" role="group" aria-label="Exemplos de perguntas"></div>
+          <div role="status" aria-live="polite" aria-atomic="true"><div class="assistant-results" id="assistantResults" hidden></div></div>
+        </form>
       </div>
 
       <div class="container manual-layout">
@@ -116,8 +106,7 @@
         </aside>
 
         <section class="manual-content-shell reveal">
-          <div class="assistant-results" id="assistantResults" hidden></div>
-          <div class="manual-content" id="manualContent" aria-live="polite"></div>
+          <div class="manual-content" id="manualContent" aria-live="polite">Carregando regras...</div>
         </section>
       </div>
     </section>
@@ -148,6 +137,7 @@
     </div>
   </footer>
 
+  <script src="./rule-answers.js"></script>
   <script src="./manual.js"></script>
   <script src="../shared/card-orientation.js" defer></script>
 </body>

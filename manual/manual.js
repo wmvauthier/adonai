@@ -5,13 +5,11 @@ const els = {
   primaryNav: document.getElementById("primaryNav"),
   mobileToggle: document.getElementById("mobileToggle"),
   langButtons: document.querySelectorAll(".lang-btn"),
-  search: document.getElementById("manualSearch"),
-  clearSearch: document.getElementById("clearSearch"),
-  summary: document.getElementById("manualSummary"),
   toc: document.getElementById("manualToc"),
   content: document.getElementById("manualContent"),
   askRules: document.getElementById("askRules"),
-  modeButtons: document.querySelectorAll(".manual-mode-btn"),
+  question: document.getElementById("ruleQuestion"),
+  questionForm: document.getElementById("ruleQuestionForm"),
   assistantResults: document.getElementById("assistantResults"),
   manualChapterCount: document.getElementById("manualChapterCount"),
   manualSectionCount: document.getElementById("manualSectionCount"),
@@ -22,49 +20,22 @@ const els = {
 
 const copy = {
   pt: {
-    loading: "Carregando regras...",
-    loaded: "Mostrando {visible} de {total} seções do manual.",
-    emptyTitle: "Nenhuma regra encontrada",
-    emptyBody: "Tente buscar por outro termo ou reduzir a quantidade de palavras.",
-    assistantTitle: "Sugestões do assistente",
-    assistantEmpty: "Não encontrei uma seção forte o bastante para essa pergunta. Tente usar termos mais específicos.",
-    clear: "Limpar"
+    assistantTitle: "Resposta do manual",
+    related: "Trechos que podem ajudar",
+    rule: "Regra",
+    assistantEmpty: "Não encontrei uma regra que responda com segurança. Tente mencionar a ação e a etapa da partida."
   },
   en: {
-    loading: "Loading rules...",
-    loaded: "Showing {visible} of {total} rulebook sections.",
-    emptyTitle: "No rule found",
-    emptyBody: "Try another term or reduce the number of words.",
-    assistantTitle: "Assistant suggestions",
-    assistantEmpty: "I did not find a strong enough section for that question. Try more specific terms.",
-    clear: "Clear"
+    assistantTitle: "Rulebook answer",
+    related: "Possibly relevant passages",
+    rule: "Rule",
+    assistantEmpty: "I did not find a strong enough section for that question. Try more specific terms."
   }
 };
 
 let currentLang = "pt";
 let sections = [];
-let visibleSectionIds = new Set();
-let queryMode = "search";
-
-const queryAliases = {
-  descarte: ["descartar", "descarta", "descartado", "descartada", "limite de mao"],
-  descartar: ["descarte", "descarta", "descartado", "descartada"],
-  combate: ["atacar", "ataque", "bloqueio", "bloquear", "dano de combate"],
-  atacar: ["combate", "ataque", "alvo de ataque"],
-  bloqueio: ["bloquear", "bloqueador", "combate"],
-  consagrar: ["consagracao", "essencia", "zona de essencia", "consagra"],
-  consagracao: ["consagrar", "essencia", "zona de essencia"],
-  profanar: ["profanacao", "essencia", "zona de essencia", "cemiterio"],
-  profanacao: ["profanar", "essencia", "zona de essencia"],
-  prioridade: ["pilha", "responder", "resposta", "passar prioridade"],
-  pilha: ["prioridade", "resolver", "resolucao", "habilidade"],
-  dano: ["causar dano", "marcado", "cura", "resistencia"],
-  cura: ["curar", "dano", "remover dano"],
-  equipamento: ["equipar", "artefato", "anexar"],
-  virtude: ["virtudes", "desvirtude", "desvirtudes", "eixo moral", "ajuste moral"],
-  reserva: ["sideboard", "fora do jogo"],
-  mulligan: ["mao inicial", "preparacao da partida"]
-};
+let findAnswer;
 
 function t(key) {
   return copy[currentLang][key] || copy.pt[key] || key;
@@ -112,52 +83,10 @@ function slugify(value, fallback) {
   return slug || fallback;
 }
 
-function tokenize(value) {
-  const stopwords = new Set(["como", "funciona", "funcionam", "qual", "quais", "quando", "onde", "para", "sobre", "uma", "umas", "uns", "com", "dos", "das", "que", "por", "porque", "posso", "pode", "podem", "devo", "deve", "the", "how", "what", "when", "where", "does"]);
-  return normalizeSearch(value)
-    .split(/[^a-z0-9]+/)
-    .filter((token) => token.length > 2 && !stopwords.has(token));
-}
-
-function normalizeList(value) {
-  if (value === null || typeof value === "undefined") return [];
-  return Array.isArray(value) ? value : [value];
-}
-
-function expandTerms(value, includeAliases = true) {
-  const terms = tokenize(value);
-  const expanded = new Set(terms);
-
-  terms.forEach((term) => {
-    const stem = term.replace(/(cao|coes|ado|ada|ados|adas|ando|endo|ar|er|ir|s)$/g, "");
-    if (stem.length > 3) expanded.add(stem);
-    if (!includeAliases) return;
-    normalizeList(queryAliases[term]).forEach((alias) => {
-      tokenize(alias).forEach((aliasTerm) => expanded.add(aliasTerm));
-    });
-  });
-
-  return [...expanded];
-}
-
-function termMatchesText(text, term) {
-  const normalizedText = normalizeSearch(text);
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^a-z0-9])${escaped}[a-z0-9]*(?=$|[^a-z0-9])`, "i").test(normalizedText);
-}
-
-function formatInline(value, query = "") {
-  let html = escapeHtml(value)
+function formatInline(value) {
+  return escapeHtml(value)
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/\{([^}]+)\}/g, "<strong>{$1}</strong>");
-
-  const terms = expandTerms(query, false);
-  terms.forEach((term) => {
-    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    html = html.replace(new RegExp(`(^|[^A-Za-zÀ-ÿ0-9])(${escaped}[A-Za-zÀ-ÿ0-9]*)(?=$|[^A-Za-zÀ-ÿ0-9])`, "gi"), "$1<mark>$2</mark>");
-  });
-
-  return html;
 }
 
 function parseMarkdown(markdown) {
@@ -202,29 +131,21 @@ function parseMarkdown(markdown) {
   return parsed.map((section, index) => ({
     ...section,
     id: `${index + 1}-${section.id}`,
-    text: [section.title, ...section.lines].join(" "),
-    searchableLines: section.lines.filter((line) => line.trim() && line.trim() !== "---")
+    text: [section.title, ...section.lines].join(" ")
   }));
 }
 
-function lineMatches(line, query) {
-  if (!query) return true;
-  return expandTerms(query, false).some((term) => termMatchesText(line, term));
-}
-
-function renderLines(lines, query = "", onlyMatches = false) {
+function renderLines(lines) {
   const chunks = [];
   let listItems = [];
 
   const flushList = () => {
     if (!listItems.length) return;
-    chunks.push(`<ul>${listItems.map((item) => `<li>${formatInline(item, query)}</li>`).join("")}</ul>`);
+    chunks.push(`<ul>${listItems.map(item => `<li>${formatInline(item)}</li>`).join("")}</ul>`);
     listItems = [];
   };
 
-  const visibleLines = onlyMatches ? lines.filter((line) => lineMatches(line, query)) : lines;
-
-  visibleLines.forEach((line) => {
+  lines.forEach((line) => {
     const trimmed = line.trim();
     if (!trimmed || trimmed === "---") {
       flushList();
@@ -235,7 +156,8 @@ function renderLines(lines, query = "", onlyMatches = false) {
       return;
     }
     flushList();
-    chunks.push(`<p>${formatInline(trimmed, query)}</p>`);
+    const number = trimmed.match(/^(\d+(?:\.\d+)+)\.\s/)?.[1];
+    chunks.push(`<p${number ? ` id="rule-${number}"` : ""}>${formatInline(trimmed)}</p>`);
   });
 
   flushList();
@@ -255,11 +177,6 @@ function renderToc() {
   els.toc.innerHTML = items;
 }
 
-function sectionMatches(section, query) {
-  if (!query) return true;
-  return expandTerms(query, false).some((term) => termMatchesText(section.text, term));
-}
-
 function setActiveToc(sectionId) {
   document.querySelectorAll(".toc-link.is-active").forEach((link) => link.classList.remove("is-active"));
   const link = [...document.querySelectorAll(".toc-link")].find((item) => item.dataset.tocSection === sectionId);
@@ -275,121 +192,101 @@ function bindSectionHover() {
   });
 }
 
-function setQueryMode(mode) {
-  queryMode = mode === "ask" ? "ask" : "search";
-  els.modeButtons.forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.mode === queryMode);
-  });
-  els.askRules.hidden = queryMode !== "ask";
-  if (queryMode === "search") {
-    els.assistantResults.hidden = true;
-    els.assistantResults.innerHTML = "";
-  }
-}
-
 function renderManual() {
-  const query = els.search.value.trim();
-  const visibleSections = sections.filter((section) => sectionMatches(section, query));
-  visibleSectionIds = new Set(visibleSections.map((section) => section.id));
-  const params = new URLSearchParams(window.location.search);
-
-  if (query) params.set("q", query);
-  else params.delete("q");
-  const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ""}${window.location.hash}`;
-  window.history.replaceState({}, "", nextUrl);
-
-  els.summary.textContent = t("loaded")
-    .replace("{visible}", String(visibleSections.length))
-    .replace("{total}", String(sections.length));
-
-  if (!visibleSections.length) {
-    els.content.innerHTML = `
-      <article class="rule-empty">
-        <h2>${escapeHtml(t("emptyTitle"))}</h2>
-        <p>${escapeHtml(t("emptyBody"))}</p>
-      </article>
-    `;
-    return;
-  }
-
-  els.content.innerHTML = visibleSections.map((section) => `
+  els.content.innerHTML = sections.map((section) => `
     <article class="rule-section ${section.level <= 1 ? "rule-section--chapter" : ""}" id="${escapeHtml(section.id)}" data-section-id="${escapeHtml(section.id)}" tabindex="0">
       ${section.level <= 1
-        ? `<h2>${formatInline(section.title, query)}</h2>`
-        : `<h3>${formatInline(section.title, query)}</h3>`}
-      ${renderLines(section.lines, query, Boolean(query))}
+        ? `<h2>${formatInline(section.title)}</h2>`
+        : `<h3>${formatInline(section.title)}</h3>`}
+      ${renderLines(section.lines)}
     </article>
   `).join("");
   bindSectionHover();
 }
 
-function answerQuestion() {
-  const question = els.search.value.trim();
-  if (!question) return;
-
-  renderManual();
-
-  const primaryTerms = expandTerms(question, false);
-  const terms = expandTerms(question, true);
-  const scored = sections
-    .map((section) => {
-      const lines = section.searchableLines;
-      const primaryScore = primaryTerms.reduce((total, term) => {
-        let next = total;
-        if (termMatchesText(section.title, term)) next += 12;
-        if (termMatchesText(section.chapter, term)) next += 5;
-        next += lines.filter((line) => termMatchesText(line, term)).length * 4;
-        if (termMatchesText(section.text, term)) next += 1;
-        return next;
-      }, 0);
-      const score = terms.reduce((total, term) => {
-        let next = total;
-        if (termMatchesText(section.title, term)) next += 6;
-        if (termMatchesText(section.chapter, term)) next += 2;
-        next += lines.filter((line) => termMatchesText(line, term)).length;
-        if (termMatchesText(section.text, term)) next += 1;
-        if (visibleSectionIds.has(section.id)) next += 1;
-        return next;
-      }, primaryScore);
-      let firstMatchIndex = lines.findIndex((line) => primaryTerms.some((term) => termMatchesText(line, term)));
-      if (firstMatchIndex < 0) {
-        firstMatchIndex = lines.findIndex((line) => terms.some((term) => termMatchesText(line, term)));
-      }
-      return { section, score, primaryScore, firstMatchIndex };
-    })
-    .filter((item) => item.primaryScore > 0)
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.section.level - b.section.level;
-    })
-    .slice(0, 5);
-
-  els.assistantResults.hidden = false;
-
-  if (!scored.length) {
-    els.assistantResults.innerHTML = `
-      <h2>${escapeHtml(t("assistantTitle"))}</h2>
-      <p>${escapeHtml(t("assistantEmpty"))}</p>
-    `;
-    return;
+function setupQuestionSuggestions() {
+  const questions = [
+    "Com quantas cartas começo a partida?",
+    "Como funciona o mulligan?",
+    "Como pago um Pecado?",
+    "Posso bloquear com um personagem despreparado?",
+    "Qual é o limite de cartas na mão?",
+    "Quais são as etapas do turno?",
+    "Posso consagrar e profanar na mesma etapa?",
+    "O que é PRONTIDÃO?",
+    "Quantas cartas compro por turno?",
+    "O que acontece se eu comprar com o baralho vazio?"
+  ];
+  for (let i = questions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [questions[i], questions[j]] = [questions[j], questions[i]];
   }
 
-  els.assistantResults.innerHTML = `
-    <h2>${escapeHtml(t("assistantTitle"))}</h2>
-    <div class="assistant-result-list">
-      ${scored.map(({ section, firstMatchIndex }) => {
-        const preview = firstMatchIndex >= 0
-          ? section.searchableLines[firstMatchIndex]
-          : section.searchableLines[0] || section.title;
-        return `
-          <article class="assistant-result">
-            <a href="#${escapeHtml(section.id)}">${escapeHtml(section.title)}</a>
-            <p>${formatInline(preview.replace(/^- /, ""), question)}</p>
-          </article>
-        `;
-      }).join("")}
-    </div>
-  `;
+  const examples = els.questionForm.querySelector(".question-examples");
+  for (const question of questions.slice(0, 3)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = question;
+    button.addEventListener("click", () => {
+      els.question.value = question;
+      refresh();
+      els.questionForm.requestSubmit();
+    });
+    examples.append(button);
+  }
+
+  const input = els.question;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let index = 3;
+  let length;
+  let erasing;
+  let timer;
+
+  function tick() {
+    length += erasing ? -1 : 1;
+    input.placeholder = questions[index].slice(0, length);
+    if (length === 0) {
+      index = (index + 1) % questions.length;
+      erasing = false;
+    } else if (length === questions[index].length) {
+      erasing = true;
+      timer = setTimeout(tick, 3000);
+      return;
+    }
+    timer = setTimeout(tick, erasing ? 32 : 65);
+  }
+
+  function refresh() {
+    clearTimeout(timer);
+    input.placeholder = questions[index];
+    if (input.value || document.activeElement === input || document.hidden || reducedMotion.matches) return;
+    length = questions[index].length;
+    erasing = true;
+    timer = setTimeout(tick, 3000);
+  }
+  for (const event of ["focus", "blur", "input"]) input.addEventListener(event, refresh);
+  reducedMotion.addEventListener("change", refresh);
+  document.addEventListener("visibilitychange", refresh);
+  refresh();
+}
+
+function answerQuestion() {
+  if (!findAnswer || !els.question.value.trim()) return;
+  const { rules, related } = findAnswer(els.question.value);
+  els.assistantResults.hidden = false;
+  if (!rules.length) {
+    els.assistantResults.textContent = t("assistantEmpty");
+    return;
+  }
+  const heading = related ? t("related") : t("assistantTitle");
+  const passages = rules.map(rule => {
+    const target = rule.term ? rule.section : `rule-${rule.number}`;
+    const label = rule.term
+      ? `${rule.term} · ${currentLang === "pt" ? "Glossário" : "Glossary"}`
+      : `${t("rule")} ${rule.number}`;
+    return `<p>${formatInline(rule.text)} <a href="#${escapeHtml(target)}">${escapeHtml(label)}</a></p>`;
+  });
+  els.assistantResults.innerHTML = `<h2>${heading}</h2>${passages.join("")}`;
 }
 
 function applyLanguage(lang) {
@@ -406,8 +303,7 @@ function applyLanguage(lang) {
   els.langButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
   els.mobileToggle?.setAttribute("aria-label", lang === "pt" ? "Alternar menu" : "Toggle menu");
   updateTocToggleLabel();
-  setQueryMode(queryMode);
-  renderManual();
+  if (!els.assistantResults.hidden) answerQuestion();
   document.dispatchEvent(new CustomEvent("home:language", { detail: lang }));
 }
 
@@ -433,14 +329,17 @@ async function init() {
     updateManualStats(markdown);
     renderToc();
 
-    const params = new URLSearchParams(window.location.search);
-    const query = params.get("q") || "";
-    els.search.value = query;
-    setQueryMode("search");
+    findAnswer = createRuleAnswers(sections);
+    els.askRules.disabled = false;
     renderManual();
+    const savedQuery = new URLSearchParams(window.location.search).get("q");
+    if (savedQuery && !els.question.value) {
+      els.question.value = savedQuery;
+      answerQuestion();
+    }
+    setupQuestionSuggestions();
   } catch (error) {
     console.error(error);
-    els.summary.textContent = "Não foi possível carregar o manual.";
     els.content.innerHTML = `
       <article class="rule-empty">
         <h2>Manual indisponível</h2>
@@ -450,34 +349,11 @@ async function init() {
   }
 }
 
-els.search?.addEventListener("input", () => {
-  renderManual();
-  if (queryMode === "search") {
-    els.assistantResults.hidden = true;
-    els.assistantResults.innerHTML = "";
-  }
+els.questionForm.addEventListener("submit", event => {
+  event.preventDefault();
+  answerQuestion();
 });
-els.search?.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && queryMode === "ask") {
-    answerQuestion();
-  }
-});
-els.clearSearch?.addEventListener("click", () => {
-  els.search.value = "";
-  els.assistantResults.hidden = true;
-  els.assistantResults.innerHTML = "";
-  renderManual();
-  els.search.focus();
-});
-els.askRules?.addEventListener("click", answerQuestion);
-els.modeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setQueryMode(button.dataset.mode);
-    if (queryMode === "ask" && els.search.value.trim()) answerQuestion();
-    else renderManual();
-    els.search.focus();
-  });
-});
+els.question.addEventListener("input", () => { els.assistantResults.hidden = true; });
 els.tocToggle?.addEventListener("click", () => {
   const expanded = els.tocToggle.getAttribute("aria-expanded") === "true";
   els.tocToggle.setAttribute("aria-expanded", String(!expanded));

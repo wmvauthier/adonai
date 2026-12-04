@@ -40,6 +40,13 @@
   gap:12px;
 }
 
+.question-examples{display:flex;flex-wrap:wrap;gap:8px}
+.question-examples button{background:transparent;color:var(--text);border:1px solid var(--line);padding:8px 12px;font:inherit;text-align:left;cursor:pointer}
+.question-examples button:hover,.question-examples button:focus-visible{border-color:var(--gold)}
+#assistantResults p{color:var(--text);margin:8px 0}
+#assistantResults a{color:var(--gold);text-decoration:underline}
+[id^="rule-"]{scroll-margin-top:100px}
+
 .manual-search-main label{
   color:var(--gold);
   font-size:.72rem;
@@ -83,7 +90,7 @@
 
 .manual-search-row{
   display:grid;
-  grid-template-columns:minmax(0, 1fr) auto auto;
+  grid-template-columns:minmax(0, 1fr) auto;
   gap:12px;
 }
 
@@ -509,7 +516,7 @@
   .manual-page .manual-shell{padding:72px 0 90px}
   .manual-page .manual-heading{margin-bottom:34px}
   .manual-page .manual-search-panel{padding:18px}
-  .manual-page .manual-search-row{grid-template-columns:1fr 1fr}
+  .manual-page .manual-search-row{grid-template-columns:1fr}
   .manual-page .manual-search-row input{grid-column:1 / -1}
   .manual-page .rule-section{padding:28px 22px}
   .manual-highlights div{padding:15px 6px 15px 0}
