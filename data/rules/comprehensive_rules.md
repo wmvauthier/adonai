@@ -1,8 +1,8 @@
-# Comprehensive Rules - Adonai CARD GAME
+# Comprehensive Rules — ADONAI CARD GAME
 
-**Versão corrigida:** 1.2  
-**Data:** 28/08/2026  
-**Status:** versão consolidada após inclusão do subtipo Sagrado e da habilidade DESGUARNECIDO X.
+**Versão corrigida:** 1.3  
+**Data:** 07/12/2026  
+**Status:** versão consolidada após inclusão da mecânica de Plenitude.
 
 ---
 
@@ -19,7 +19,9 @@
 - **Preparar** e **Despreparar**, para alterar esses estados;
 - **Alvo de carta**, **alvo de habilidade ou efeito** e **alvo de ataque**, como categorias distintas de alvo;
 - **Até o Reagrupamento**, para a duração temporária padrão de efeitos que expiram na etapa de Reagrupamento.
-- **Alvejar** e **ser alvejado**, para a escolha formal de um objeto ou jogador como alvo de carta, habilidade ou efeito, distinta da declaração de atacantes;
+- **Alvejar** e **ser alvejado**, para a escolha formal de um objeto ou jogador como alvo de carta, habilidade ou efeito, distinta da declaração de combatentes;
+- **Declarar combatentes**, expressão que abrange declarar atacantes ou declarar bloqueadores;
+- **Plenitude**, para a habilidade desencadeada por pontos de progressão que excedam o Nv4 de uma Virtude ou Desvirtude.
 
 0.4. O termo **ativar** fica reservado para habilidades ativadas ou ações equivalentes de uso de habilidade. Ele não significa colocar uma carta no estado preparado.
 
@@ -36,6 +38,8 @@
 0.10. Quando a referência abranger apenas Virtudes, use “Virtude associada”. Quando abranger apenas Desvirtudes, use “Desvirtude associada”.
 
 0.11. Não use construções como “com Fé associada”, “com Esperança associada” ou equivalentes. Quando uma característica específica for mencionada, use seu nome diretamente ou a construção “a Virtude Fé”, “a Desvirtude Desespero” ou equivalente, conforme necessário.
+
+0.12. O símbolo **↻** representa uma habilidade de Plenitude.
 
 ---
 
@@ -225,7 +229,7 @@
 
 ## 4.3. Reserva
 
-4.3.1. A Reserva de cada jogador é composta pelas cartas elegíveis do conjunto inicial de 40 cartas que não permaneceram no baralho principal reduzido para a partida.
+4.3.1. A Reserva de cada jogador é composta inicialmente pelas cartas elegíveis do conjunto inicial de 40 cartas que não permaneceram no baralho principal reduzido para a partida.
 
 4.3.2. A Reserva funciona como sideboard.
 
@@ -375,7 +379,7 @@
 
 6.8.1. A Reserva é uma zona privada e não ordenada.
 
-6.8.2. A Reserva contém cartas fora do baralho principal da partida, mas pertencentes ao conjunto inicial de 40 cartas do jogador.
+6.8.2. A Reserva contém cartas do conjunto inicial de 40 cartas do jogador que não permaneceram no baralho principal após sua redução pré-jogo ou que foram movidas para essa zona durante a partida por uma regra ou efeito.
 
 6.8.3. A quantidade de cartas na Reserva é pública.
 
@@ -679,15 +683,15 @@
 
 8.3.6. Dano marcado em um Território não pode ser reduzido abaixo de 0.
 
-8.3.7. Colocar um marcador de dano no Território acrescenta 1 ponto ao total de dano marcado nele. Essa ação não constitui causar dano nem faz com que o Território sofra dano.
+8.3.7. Colocar um marcador de dano em um Personagem ou Território acrescenta 1 ponto ao total de dano marcado nele. Essa ação não constitui causar dano nem faz com que o objeto sofra dano.
 
-8.3.8. A colocação de marcadores de dano não desencadeia habilidades que exijam que um objeto cause ou sofra dano. Em particular, colocar marcadores de dano no Território não satisfaz uma condição que exija que ele tenha sofrido dano naquele turno.
+8.3.8. A colocação de marcadores de dano não desencadeia habilidades que exijam que um objeto cause ou sofra dano, nem satisfaz condições que exijam que aquele objeto tenha sofrido dano naquele turno.
 
 8.3.9. Efeitos que previnam, reduzam, redirecionem ou substituam dano não afetam a colocação de marcadores de dano, salvo se mencionarem explicitamente essa ação ou esses marcadores.
 
-8.3.10. Os pontos de dano representados por marcadores de dano integram o total de dano marcado no Território e contam normalmente para determinar a derrota de seu controlador.
+8.3.10. Os pontos de dano representados por marcadores de dano integram o total de dano marcado no objeto e contam normalmente para determinar a destruição por dano de Personagens ou a derrota de jogadores.
 
-8.3.11. Curar um Território remove pontos de seu total de dano marcado, independentemente de esses pontos terem sido originados por dano causado ou pela colocação de marcadores de dano. Se forem utilizados marcadores físicos para representar esse total, a cura remove os marcadores correspondentes aos pontos curados.
+8.3.11. Curar um Personagem ou Território remove pontos de seu total de dano marcado, independentemente de esses pontos terem sido originados por dano causado ou pela colocação de marcadores de dano. Se forem utilizados marcadores físicos para representar esse total, a cura remove os marcadores correspondentes aos pontos curados.
 
 ## 8.4. Cura
 
@@ -979,7 +983,11 @@
 
 11.2.12. Somente o efeito correspondente ao nível atual de uma Virtude ou Desvirtude está ativo. Os efeitos dos níveis inferiores não se acumulam, salvo se um texto disser explicitamente que são cumulativos.
 
-11.2.13. Quando um efeito de Virtude ou Desvirtude exigir que a mão ou o topo do baralho permaneça revelado, essa informação permanece pública enquanto o nível correspondente estiver ativo. Se o nível mudar e o novo efeito não exigir a mesma revelação, a informação deixa de precisar ser revelada imediatamente.
+11.2.14. Cada Virtude e Desvirtude possui uma habilidade de Plenitude própria.
+
+11.2.15. A Plenitude não constitui um nível adicional de Virtude ou Desvirtude e não substitui os efeitos correspondentes ao Nv4.
+
+11.2.16. Uma Virtude ou Desvirtude permanece limitada ao Nv4, independentemente da quantidade de habilidades de Plenitude que desencadeie.
 
 ## 11.3. Progressão e movimento entre polos
 
@@ -991,17 +999,27 @@
 
 11.3.4. Se a progressão exceder o valor do polo oposto, o excedente aumenta o valor do polo indicado.
 
-11.3.5. Se a progressão levar o polo indicado além de Nv4, seu valor torna-se 4 e o excedente é ignorado.
+11.3.5. Se uma progressão levar o polo indicado além de Nv4, seu valor torna-se 4 e, para cada ponto de progressão excedente, desencadeia-se uma instância da habilidade de Plenitude correspondente àquele polo.
 
 11.3.6. Se a progressão reduzir o polo oposto até 0 sem possuir excedente, o eixo torna-se neutro.
 
 11.3.7. Uma progressão que não altere efetivamente o valor de um eixo moral não conta como ganho ou perda de Virtude ou Desvirtude.
 
-11.3.8. Progredir em uma Virtude movimenta o eixo em direção àquela Virtude. Progredir em uma Desvirtude movimenta o eixo em direção àquela Desvirtude.
+11.3.9. Uma progressão pode desencadear múltiplas instâncias de Plenitude, inclusive quando o polo indicado não estiver em Nv4 antes do início da progressão.
+
+11.3.10. Apenas os pontos de progressão que excederem Nv4 desencadeiam habilidades de Plenitude. Alcançar exatamente Nv4 não desencadeia Plenitude.
+
+11.3.11. Desencadear uma habilidade de Plenitude não constitui ganho ou perda de Virtude ou Desvirtude.
 
 **Exemplo:** se um jogador possui Fé 1 e progride em 2 sua Dúvida, Fé é reduzida para 0 e o ponto restante aumenta Dúvida para 1.
 
 **Exemplo:** se um jogador possui Dúvida 1 e progride em 2 sua Fé, Dúvida é reduzida para 0 e o ponto restante aumenta Fé para 1.
+
+**Exemplo:** se um jogador possui Fé Nv3 e progride em 3 sua Fé, o primeiro ponto eleva sua Fé para Nv4 e os dois pontos excedentes desencadeiam duas instâncias da Plenitude de Fé.
+
+**Exemplo:** se um jogador possui Dúvida Nv4 e progride em 2 sua Dúvida, seu nível permanece em Nv4 e duas instâncias da Plenitude de Dúvida são desencadeadas.
+
+**Exemplo:** se um jogador possui Esperança Nv2 e progride em 2 sua Esperança, seu nível torna-se Nv4 e nenhuma habilidade de Plenitude é desencadeada.
 
 ## 11.4. Atributos ativos e comparação
 
@@ -1017,7 +1035,7 @@
 
 11.4.6. Quando uma regra se referir à Desvirtude ativa de maior valor, considera-se a Desvirtude ativa com o maior valor numérico.
 
-11.4.7. Se uma comparação exigir aumento de atributo, atributos com valor 4 não são elegíveis para essa comparação.
+11.4.7. Se uma comparação exigir aumento efetivo do valor de um atributo, atributos com valor 4 não são elegíveis para essa comparação. Essa restrição não impede que uma regra ou efeito instrua diretamente uma progressão em um atributo de valor 4, desencadeando sua Plenitude.
 
 11.4.8. Se uma comparação exigir redução de atributo, atributos com valor 0 não são elegíveis para essa comparação.
 
@@ -1069,15 +1087,55 @@
 
 11.6.3. Quando uma habilidade de Iniquidade desencadear por uma ação de seu controlador, o marcador de dano da punição é colocado no Território desse controlador.
 
-11.6.4. Para habilidades de Justiça ou Iniquidade cujo texto estabeleça uma ocorrência por turno, o limite é compartilhado entre todos os eventos qualificantes daquele nível. O limite não é reiniciado para cada oponente.
+11.6.4. Para habilidades de Justiça ou Iniquidade cujo texto estabeleça uma ocorrência por turno, o limite é compartilhado entre todos os eventos qualificantes daquela habilidade. O limite não é reiniciado para cada oponente.
 
-11.6.5. Quando uma habilidade limitada à primeira ocorrência do turno desencadear, seu limite será considerado utilizado, mesmo que a habilidade seja posteriormente anulada ou não aplique seu efeito.
+11.6.5. Quando uma habilidade limitada à primeira ocorrência de determinado período desencadear, seu limite será considerado utilizado, mesmo que a habilidade seja posteriormente anulada ou não aplique seu efeito.
 
-11.6.6. Para fins de habilidades que desencadeiam quando um jogador alveja determinado objeto ou jogador, o evento ocorre quando a escolha válida desse objeto ou jogador como alvo é feita durante o procedimento de jogar uma carta ou ativar uma habilidade. A escolha de um Personagem ou Território como alvo de ataque durante a declaração de atacantes não constitui alvejar e não satisfaz essa condição, salvo se a habilidade mencionar expressamente ataques, declaração de atacantes ou alvos de ataque.
+11.6.6. Para fins de habilidades que desencadeiam quando um jogador alveja determinado objeto ou jogador, o evento ocorre quando a escolha válida daquele objeto ou jogador como alvo é realizada. Declarar combatentes não constitui alvejar.
 
-11.6.7. Uma habilidade de Justiça ou Iniquidade que desencadeie na declaração de atacantes desencadeia nesse momento, antes da declaração de bloqueadores. A colocação do marcador de dano ocorre quando a habilidade correspondente resolver, conforme as regras gerais da pilha.
+11.6.7. Uma habilidade de Justiça ou Iniquidade que desencadeie na declaração de combatentes desencadeia durante a declaração de atacantes ou durante a declaração de bloqueadores, conforme o evento correspondente previsto em seu texto. A colocação dos marcadores de dano ocorre quando a habilidade resolver.
 
-11.6.8. Quando vários Personagens forem declarados atacantes na mesma declaração de atacantes, essa declaração constitui um único evento para fins de habilidades limitadas a uma ocorrência por turno.
+11.6.8. Quando vários Personagens forem declarados atacantes ou bloqueadores por um mesmo jogador durante uma mesma declaração, essa declaração constitui um único evento para fins de habilidades de Justiça e Iniquidade limitadas a uma ocorrência.
+
+11.6.9. Cada instância da Plenitude de Justiça cria um efeito independente, com seu próprio limite de uma ocorrência.
+
+11.6.10. Se múltiplas instâncias da Plenitude de Justiça estiverem aplicadas ao mesmo objeto, um único evento qualificante pode desencadear todas elas.
+
+11.6.11. A Plenitude de Justiça considera apenas eventos ocorridos após a resolução da habilidade que estabeleceu seu efeito.
+
+## 11.7. Plenitude
+
+11.7.1. Plenitude é uma habilidade desencadeada inerente a cada Virtude e Desvirtude.
+
+11.7.2. A habilidade de Plenitude é representada pelo símbolo ↻.
+
+11.7.3. Para cada ponto de progressão que exceder Nv4 de uma Virtude ou Desvirtude, desencadeia-se uma instância independente de sua habilidade de Plenitude.
+
+11.7.4. O controlador de uma habilidade de Plenitude é o jogador cujo eixo moral recebeu a progressão que a desencadeou.
+
+11.7.5. Habilidades de Plenitude usam a pilha e são colocadas nela na próxima vez em que um jogador receberia prioridade, conforme as regras gerais de habilidades desencadeadas.
+
+11.7.6. Se múltiplas habilidades de Plenitude desencadearem simultaneamente, cada uma será tratada como uma habilidade independente.
+
+11.7.7. Não existe limite geral para a quantidade de habilidades de Plenitude que um jogador pode desencadear durante um turno, rodada ou partida.
+
+11.7.8. A redução posterior do nível da Virtude ou Desvirtude que originou uma habilidade de Plenitude não impede sua resolução.
+
+11.7.9. Uma habilidade de Plenitude pode ser anulada conforme as regras gerais de anulação de habilidades.
+
+11.7.10. Cada instância de Plenitude considera o estado atual do jogo no momento de sua resolução.
+
+11.7.11. Quando uma habilidade de Plenitude exigir a escolha de um Personagem com determinado valor máximo ou mínimo de uma característica, serão considerados apenas os Personagens que satisfaçam todas as condições estabelecidas pela habilidade.
+
+11.7.12. Em caso de empate entre Personagens elegíveis, o controlador da habilidade de Plenitude escolhe um deles.
+
+11.7.13. Se não houver objeto elegível para uma instrução da habilidade de Plenitude, essa instrução será ignorada, aplicando-se eventuais instruções alternativas conforme o texto da habilidade.
+
+11.7.14. Escolhas realizadas durante a resolução de habilidades de Plenitude não constituem escolhas de alvo, salvo se o texto da habilidade indicar explicitamente o contrário.
+
+11.7.15. Os efeitos das habilidades de Plenitude são definidos individualmente no documento Sistema de Virtudes.
+
+11.7.16. A Plenitude não altera os requisitos de nível de Virtude ou Desvirtude nem as condições alternativas de vitória.
 
 ---
 
@@ -1219,7 +1277,7 @@
 
 13.1.5. **Alvejar** significa escolher formalmente um objeto ou jogador como alvo de uma carta, habilidade ou efeito, conforme a categoria aplicável. O objeto ou jogador é considerado alvejado quando essa escolha válida é feita.
 
-13.1.6. Embora a declaração de atacantes escolha um alvo de ataque, declarar um ataque contra um Personagem ou Território não constitui, por si só, alvejar. As referências a “alvejar”, “ser alvejado” ou “quando for alvejado” não incluem a declaração de atacantes, salvo se a regra ou habilidade mencionar expressamente ataques, declaração de atacantes ou alvos de ataque.
+13.1.6. Embora a declaração de atacantes envolva a escolha de alvos de ataque, declarar combatentes não constitui, por si só, alvejar. As referências a “alvejar”, “ser alvejado” ou “quando for alvejado” não abrangem a declaração de atacantes ou bloqueadores, salvo se a regra ou habilidade mencionar expressamente o evento correspondente.
 
 13.1.7. Textos de cartas devem especificar a categoria de alvo afetada sempre que houver risco de ambiguidade.
 
@@ -1677,6 +1735,26 @@
 
 17.1.12. Para fins de habilidades que desencadeiem quando um jogador for atacado, considera-se que esse jogador foi atacado quando um oponente declara um ou mais Personagens como atacantes contra o Território daquele jogador ou contra um Personagem que ele controla. O evento ocorre no momento da declaração de atacantes, independentemente da quantidade de atacantes declarados.
 
+17.1.13. A expressão “declarar combatentes” abrange tanto a declaração de atacantes quanto a declaração de bloqueadores.
+
+17.1.14. Um jogador declara combatentes quando declara legalmente um ou mais Personagens como atacantes ou bloqueadores.
+
+17.1.15. Para fins de regras e habilidades que mencionem declarar combatentes contra determinado objeto, considera-se que esse evento ocorreu quando:
+
+(a) um jogador declara um ou mais Personagens como atacantes contra aquele objeto;
+
+(b) um jogador declara um ou mais Personagens como bloqueadores de um Personagem atacante que seja aquele objeto.
+
+17.1.16. Declarar combatentes contra um Território ocorre apenas quando um ou mais Personagens são declarados atacantes contra ele.
+
+17.1.17. Declarar combatentes não constitui alvejar, lutar ou causar dano de combate.
+
+17.1.18. Um Personagem que entra no campo de batalha já atacando ou bloqueando não foi declarado combatente.
+
+17.1.19. Ser escolhido como alvo de ataque não constitui ser declarado combatente.
+
+17.1.20. A expressão “declarar combatentes” não cria uma nova subetapa de combate nem altera a ordem ou o funcionamento das subetapas de declaração de atacantes e declaração de bloqueadores.
+
 ## 17.2. Início do combate
 
 17.2.1. A subetapa de início do combate ocorre antes da declaração de atacantes.
@@ -2005,7 +2083,7 @@
 
 ## 21.6. COMBATE
 
-21.6.1. COMBATE significa “Quando este Personagem for declarado atacante ou bloqueador”.
+21.6.1. COMBATE significa “Quando este Personagem for declarado combatente”.
 
 21.6.2. COMBATE é uma habilidade desencadeada que reúne os eventos de ATAQUE e DEFESA.
 
@@ -2205,6 +2283,18 @@
 
 21.23.6. Essas classificações não causam, removem ou alteram dano. Elas apenas identificam se o Personagem possui ou não dano marcado e podem ser referenciadas por cartas, habilidades ou efeitos.
 
+## 21.24. PLENITUDE (↻)
+
+21.24.1. O símbolo ↻ identifica uma habilidade de Plenitude.
+
+21.24.2. Cada Virtude e Desvirtude possui sua própria habilidade de Plenitude.
+
+21.24.3. A habilidade de Plenitude desencadeia uma vez para cada ponto de progressão que exceder Nv4 da característica correspondente.
+
+21.24.4. Cada ocorrência de Plenitude representa uma habilidade desencadeada independente.
+
+21.24.5. As regras completas de Plenitude estão estabelecidas na seção 11.7.
+
 ---
 
 # 22. Multijogador
@@ -2323,13 +2413,33 @@
 
 23.12.2. Antes de DESGUARNECIDO 2 resolver, um dos Personagens é preparado, deixando o jogador com apenas um Personagem despreparado. DESGUARNECIDO 2 resolve sem aplicar seu efeito. DESGUARNECIDO 1 ainda pode aplicar seu efeito, pois seu requisito continua satisfeito.
 
+## 23.13. Plenitude
+
+23.13.1. Um jogador possui Temperança Nv3 e progride em 3 sua Temperança. Sua Temperança torna-se Nv4 e duas instâncias de sua habilidade de Plenitude são desencadeadas.
+
+23.13.2. Cada instância da Plenitude de Temperança é colocada individualmente na pilha e resolve de forma independente.
+
+23.13.3. Um jogador possui Iniquidade Nv4 e progride em 2 sua Iniquidade. Seu nível permanece em Nv4 e duas instâncias de sua Plenitude são desencadeadas.
+
+23.13.4. Se uma habilidade de Plenitude for anulada, as demais instâncias permanecem na pilha e podem resolver normalmente.
+
+## 23.14. Declaração de combatentes
+
+23.14.1. Um jogador declara dois Personagens como atacantes contra o Território de um oponente. Esse jogador declarou combatentes contra aquele Território.
+
+23.14.2. Um jogador declara um Personagem como bloqueador de um Personagem atacante controlado por um oponente. Esse jogador declarou combatentes contra aquele Personagem atacante.
+
+23.14.3. Um jogador aplica duas instâncias da Plenitude de Justiça ao mesmo Personagem que controla. Posteriormente, um oponente declara um bloqueador contra aquele Personagem atacante. Ambas as habilidades de retaliação desencadeiam.
+
+23.14.4. Após a primeira ocorrência qualificante, cada uma das duas habilidades terá utilizado seu próprio limite e não poderá desencadear novamente.
+
 ---
 
 # 24. Glossário
 
 **Ações baseadas no estado:** verificações automáticas executadas sempre que um jogador receberia prioridade.
 
-**Alvejar:** escolher formalmente um objeto ou jogador como alvo de carta, habilidade ou efeito. Não inclui a declaração de atacantes, que é tratada como escolha de um alvo de ataque.
+**Alvejar:** escolher formalmente um objeto ou jogador como alvo de carta, habilidade ou efeito. Não inclui a declaração de combatentes.
 
 **Alvo de ataque:** Território ou Personagem escolhido na declaração de atacantes. A escolha desse alvo não constitui, por si só, alvejar.
 
@@ -2363,7 +2473,9 @@
 
 **Cemitério:** zona pública para cartas destruídas, mortas, anuladas ou Momentâneas resolvidas, salvo exceção.
 
-**COMBATE:** habilidade desencadeada que significa “Quando este Personagem for declarado atacante ou bloqueador”.
+**COMBATE:** habilidade desencadeada que significa “Quando este Personagem for declarado combatente”.
+
+**Combatente declarado:** Personagem legalmente declarado como atacante ou bloqueador.
 
 **Combater:** participar de um combate como atacante, bloqueador ou Personagem atacado diretamente.
 
@@ -2380,6 +2492,8 @@
 **Cura:** remoção de dano marcado.
 
 **Dano:** valor numérico marcado em Personagens ou Territórios.
+
+**Declarar combatentes:** declarar um ou mais Personagens como atacantes ou bloqueadores.
 
 **DEFESA:** habilidade desencadeada que significa “Quando este Personagem for declarado bloqueador”.
 
@@ -2451,7 +2565,7 @@
 
 **Lutar:** dois Personagens causam dano igual ao próprio Poder um ao outro.
 
-**Marcador de dano:** marcador que, quando colocado em um Território, adiciona 1 ponto ao dano marcado nele. Sua colocação conta para a condição de derrota, mas não constitui um evento de dano.
+**Marcador de dano:** marcador que, quando colocado em um Personagem ou Território, acrescenta 1 ponto ao dano marcado nele. Sua colocação não constitui um evento de dano.
 
 **Marcador de Escudo:** marcador que previne 1 ponto de dano que seria causado ao objeto em que está colocado e que é removido depois de prevenir esse ponto.
 
@@ -2472,6 +2586,8 @@
 **Personagem:** permanente com Poder e Resistência que pode participar de combate.
 
 **Pilha:** zona pública operacional em que jogadas e habilidades aguardam resolução.
+
+**Plenitude (↻):** habilidade desencadeada inerente a uma Virtude ou Desvirtude, que desencadeia uma vez para cada ponto de progressão que exceder Nv4 da característica correspondente.
 
 **Poder:** valor ofensivo de um Personagem.
 
@@ -2608,3 +2724,25 @@
 27.4. Foi definido que múltiplas habilidades DESGUARNECIDO X podem desencadear simultaneamente quando seus respectivos valores forem satisfeitos.
 
 27.5. Foram incluídos exemplos oficiais e entradas de glossário para Sagrado e DESGUARNECIDO X.
+
+# 28. Relatório de atualização da versão 1.3
+
+28.1. Foi formalizada a expressão declarar combatentes, abrangendo a declaração de atacantes e a declaração de bloqueadores.
+
+28.2. Foi estabelecida a distinção entre declarar combatentes, combater e alvejar.
+
+28.3. Foi introduzida a mecânica de Plenitude, representada pelo símbolo ↻.
+
+28.4. Foi estabelecido que cada ponto de progressão que exceder Nv4 desencadeia uma instância independente de Plenitude.
+
+28.5. Foi preservado o limite máximo de Nv4 para Virtudes e Desvirtudes.
+
+28.6. Foram formalizadas as regras de resolução, controle, anulação e múltiplas instâncias de Plenitude.
+
+28.7. Foram formalizadas as interações entre a Plenitude de Justiça e a declaração de combatentes.
+
+28.8. Foi generalizada a definição de colocação de marcadores de dano para Personagens e Territórios.
+
+28.9. Foi explicitada a possibilidade de movimentar cartas para a Reserva durante a partida por meio de regras ou efeitos.
+
+28.10. Foram incluídos exemplos oficiais e entradas de glossário relacionados às novas mecânicas.

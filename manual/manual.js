@@ -286,7 +286,9 @@ function answerQuestion() {
       : `${t("rule")} ${rule.number}`;
     return `<p>${formatInline(rule.text)} <a href="#${escapeHtml(target)}">${escapeHtml(label)}</a></p>`;
   });
-  els.assistantResults.innerHTML = `<h2>${heading}</h2>${passages.join("")}`;
+  const body = passages.slice(0, 3).join("") + (passages.length > 3
+    ? `<details><summary>${currentLang === "pt" ? "Ler mais desta seção" : "Read more from this section"}</summary>${passages.slice(3).join("")}</details>` : "");
+  els.assistantResults.innerHTML = `<h2>${heading}</h2>${body}`;
 }
 
 function applyLanguage(lang) {
