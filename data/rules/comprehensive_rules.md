@@ -865,21 +865,15 @@
 
 ## 10.4. Efeitos de Consagração por tipo
 
-10.4.1. Se a carta consagrada era um Personagem, o controlador escolhe um Personagem que controla. Até o Reagrupamento, esse Personagem recebe +1/+1.
+10.4.1. Se a carta consagrada era um Personagem, o controlador escolhe um Personagem que controla. Até o Reagrupamento, esse Personagem recebe +2/+2.
 
 10.4.2. Se a carta consagrada era um Pecado, o jogador escolhe uma Desvirtude ativa de maior valor e progride em 2 a Virtude correspondente, como efeito substitutivo. Se o jogador não possuir Desvirtudes ativas, esse efeito específico é ignorado e o ajuste moral acontece normalmente.
 
 10.4.3. Em caso de empate entre Desvirtudes ativas de maior valor, o jogador escolhe uma entre elas.
 
-10.4.4. Se a carta consagrada era um Artefato, a próxima carta jogada por aquele jogador naquele turno custa {1} a menos para ser jogada. Esse desconto não pode reduzir custo abaixo de 0.
+10.4.4. Se a carta consagrada era um Artefato, crie uma ficha de Incenso despreparada.
 
-10.4.5. O desconto de Consagração de Artefato reduz apenas custo em Essência, salvo se o efeito disser explicitamente que reduz dano de Pecado.
-
-10.4.6. O desconto de Consagração de Artefato é consumido pela primeira carta jogada após a criação do efeito, independentemente de essa jogada resolver, ser anulada ou sair da pilha por qualquer outro motivo.
-
-10.4.7. Se o desconto de Consagração de Artefato não for usado até o Reagrupamento, ele expira.
-
-10.4.8. Se a carta consagrada era um Milagre, o jogador cura até 3 pontos de dano marcado em seu Território.
+10.4.5. Se a carta consagrada era um Milagre, o jogador cura até 2 pontos de dano marcado em seu Território.
 
 ## 10.5. Ajuste moral geral da Consagração
 
@@ -2746,3 +2740,5 @@
 28.9. Foi explicitada a possibilidade de movimentar cartas para a Reserva durante a partida por meio de regras ou efeitos.
 
 28.10. Foram incluídos exemplos oficiais e entradas de glossário relacionados às novas mecânicas.
+
+28.11. Foram alterados os efeitos de Consagração de Milagre, Personagem e Artefato

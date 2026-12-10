@@ -422,6 +422,34 @@
     radial-gradient(ellipse at 15% 40%, #d6b57118, transparent 70%), #1e1c16;
   border-block: 1px solid var(--line);
 }
+.guide-arena {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: 32px;
+  padding: clamp(24px, 5vw, 64px);
+  border: 1px solid #a38243;
+  background: #181610;
+  color: #fff7e5;
+}
+.guide-arena img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 75%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.guide-arena::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, #181610 18%, #181610e8 52%, #18161077);
+}
+.guide-arena-copy { max-width: 36rem; }
+.guide-arena-copy h2 { color: inherit; margin: 0; }
+.guide-arena-copy p { color: inherit; line-height: 1.6; margin: 12px 0 24px; }
 .manual-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

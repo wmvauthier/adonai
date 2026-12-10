@@ -319,10 +319,26 @@
   <aside class="card-drawer" id="cardDrawer" aria-hidden="true">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <div class="drawer-panel">
-      <button class="drawer-close" id="drawerClose" aria-label="Fechar detalhes">×</button>
+      <div class="drawer-toolbar">
+        <button class="token-detail-close" id="drawerPrevious" type="button" data-pt="← Anterior" data-en="← Previous">← Anterior</button>
+        <span id="drawerPosition" role="status"></span>
+        <button class="token-detail-close" id="drawerNext" type="button" data-pt="Próxima →" data-en="Next →">Próxima →</button>
+        <button class="drawer-close" id="drawerClose" aria-label="Fechar detalhes">×</button>
+      </div>
       <div class="drawer-inner" id="drawerContent"></div>
     </div>
   </aside>
+  <dialog class="token-detail virtue-viewer" id="virtueViewer" aria-labelledby="virtueViewerTitle">
+    <header class="token-detail-heading">
+      <div aria-live="polite" aria-atomic="true"><h2 id="virtueViewerTitle"></h2><p id="virtueViewerPosition"></p></div>
+      <form method="dialog"><button class="token-detail-close" autofocus data-pt="Fechar" data-en="Close">Fechar</button></form>
+    </header>
+    <img id="virtueViewerImage" alt="" />
+    <div class="virtue-viewer-nav">
+      <button type="button" class="token-detail-close" data-step="-1" data-pt="← Anterior" data-en="← Previous">← Anterior</button>
+      <button type="button" class="token-detail-close" data-step="1" data-pt="Próxima →" data-en="Next →">Próxima →</button>
+    </div>
+  </dialog>
   <dialog class="token-detail" id="tokenDetail" aria-labelledby="tokenDetailTitle">
     <header class="token-detail-heading">
       <div>

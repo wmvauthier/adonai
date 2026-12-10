@@ -237,6 +237,21 @@ function syncCatalogSection() {
   });
 }
 
+const virtueViewer = document.getElementById("virtueViewer");
+let visibleVirtues = [];
+let virtueIndex = 0;
+
+function showVirtue(index) {
+  if (!visibleVirtues.length) return;
+  virtueIndex = (index + visibleVirtues.length) % visibleVirtues.length;
+  const { image, name } = visibleVirtues[virtueIndex];
+  document.getElementById("virtueViewerTitle").textContent = name;
+  document.getElementById("virtueViewerImage").src = image;
+  document.getElementById("virtueViewerPosition").textContent =
+    `${els.virtueCardsSet.selectedOptions[0].textContent} · ${virtueIndex + 1} / ${visibleVirtues.length}`;
+  if (!virtueViewer.open) virtueViewer.showModal();
+}
+
 function renderVirtueCards() {
   const { virtueCardsSet: select, virtueCardsGrid: grid } = els;
   const sets = cardExtras?.sets?.filter(set => set.virtues?.length) || [];
@@ -247,16 +262,20 @@ function renderVirtueCards() {
     return `<option value="${escapeHtml(collectionId)}">${escapeHtml(localize(collection?.label || collection?.name) || collectionId)}</option>`;
   }).join("");
   if (!selection) {
+    visibleVirtues = [];
     grid.textContent = t(cardExtras === undefined ? "extraImagesLoading" : "extraImagesUnavailable");
     return;
   }
   select.value = String(selection.collectionId);
-  grid.innerHTML = selection.virtues.map(entry => {
-    const name = localize(referenceData.virtues.get(entry.virtueId)?.name);
+  visibleVirtues = selection.virtues.map(entry => ({
+    image: entry.image,
+    name: localize(referenceData.virtues.get(entry.virtueId)?.name)
+  }));
+  grid.innerHTML = visibleVirtues.map(({image, name}, index) => {
     return `<figure class="catalog-extra-card">
-      <a href="${escapeHtml(entry.image)}" target="_blank" rel="noopener" aria-label="${escapeHtml(`${name} · ${t("viewImage")}`)}">
-        <img src="${escapeHtml(entry.image)}" alt="" loading="lazy" decoding="async" />
-      </a>
+      <button type="button" class="virtue-trigger" data-virtue-index="${index}" aria-haspopup="dialog" aria-label="${escapeHtml(`${name} · ${t("viewImage")}`)}">
+        <img src="${escapeHtml(image)}" alt="" loading="lazy" decoding="async" />
+      </button>
       <figcaption>${escapeHtml(name)}</figcaption>
     </figure>`;
   }).join("");
@@ -1891,6 +1910,18 @@ function renderRulings(card) {
   `;
 }
 
+const drawerPrevious = document.getElementById("drawerPrevious");
+const drawerNext = document.getElementById("drawerNext");
+let drawerCards = [];
+let drawerIndex = 0;
+let drawerTrigger;
+
+function stepDrawer(step) {
+  if (drawerCards.length < 2) return;
+  drawerIndex = (drawerIndex + step + drawerCards.length) % drawerCards.length;
+  openDrawer(drawerCards[drawerIndex]);
+}
+
 function openDrawer(cardCode) {
   const card = getCardByCode(cardCode);
   if (!card) return;
@@ -1973,14 +2004,19 @@ function openDrawer(cardCode) {
   els.drawer.classList.add("is-open");
   els.drawer.setAttribute("aria-hidden", "false");
   els.drawerClose.setAttribute("aria-label", t("close"));
+  drawerPrevious.disabled = drawerNext.disabled = drawerCards.length < 2;
+  document.getElementById("drawerPosition").textContent = `${drawerIndex + 1} / ${drawerCards.length}`;
+  els.drawerContent.scrollTop = 0;
   document.body.style.overflow = "hidden";
 }
 
 function closeDrawer() {
+  if (!els.drawer.classList.contains("is-open")) return;
   els.drawer.classList.remove("is-open");
   els.drawer.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   els.drawerPanel?.style.removeProperty("--drawer-bg");
+  drawerTrigger?.focus({ preventScroll: true });
 }
 
 function bindTilt() {
@@ -2307,7 +2343,12 @@ els.clearFilters.addEventListener("click", resetFilters);
 els.cardsGrid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-open-card]");
   if (!button) return;
-  openDrawer(button.dataset.openCard);
+  drawerCards = getFilteredCards().map(card => getCardCode(card));
+  drawerIndex = drawerCards.indexOf(button.dataset.openCard);
+  if (drawerIndex < 0) return;
+  drawerTrigger = button;
+  openDrawer(drawerCards[drawerIndex]);
+  els.drawerClose.focus({ preventScroll: true });
 });
 
 els.cardsGrid.addEventListener("mouseenter", (event) => {
@@ -2367,6 +2408,8 @@ els.pagination.addEventListener("click", (event) => {
 
 els.drawerBackdrop.addEventListener("click", closeDrawer);
 els.drawerClose.addEventListener("click", closeDrawer);
+drawerPrevious.addEventListener("click", () => stepDrawer(-1));
+drawerNext.addEventListener("click", () => stepDrawer(1));
 els.drawerContent.addEventListener("click", event => {
   const button = event.target.closest("[data-version-image]");
   if (!button || button.getAttribute("aria-pressed") === "true") return;
@@ -2382,13 +2425,31 @@ window.addEventListener("hashchange", syncCatalogSection);
 renderVirtueCards();
 renderTokenCards();
 els.virtueCardsSet.addEventListener("change", renderVirtueCards);
+els.virtueCardsGrid.addEventListener("click", event => {
+  const button = event.target.closest("[data-virtue-index]");
+  if (button) showVirtue(Number(button.dataset.virtueIndex));
+});
+virtueViewer.addEventListener("click", event => {
+  const button = event.target.closest("[data-step]");
+  if (button) showVirtue(virtueIndex + Number(button.dataset.step));
+});
+virtueViewer.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  event.preventDefault();
+  showVirtue(virtueIndex + (event.key === "ArrowRight" ? 1 : -1));
+});
 els.tokenCardsGrid.addEventListener("click", event => {
   const trigger = event.target.closest("[data-token-id]");
   if (trigger) openTokenDetail(trigger.dataset.tokenId);
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeDrawer();
+  if (!els.drawer.classList.contains("is-open")) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    stepDrawer(event.key === "ArrowRight" ? 1 : -1);
+  }
+  if (event.key === "Escape" && !virtueViewer.open && !els.tokenDetail.open) closeDrawer();
 });
 
 els.langButtons.forEach((button) => {
