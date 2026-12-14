@@ -233,7 +233,7 @@ function renderCard(item) {
         <span class="platform-badge platform-badge--${escapeHtml(item.platform)}">${platform.icon} ${escapeHtml(platform.label)}</span>
       </div>
       <div class="gallery-card-body">
-        <h2 class="gallery-card-title">${escapeHtml(item.title)}</h2>
+        ${item.platform === "instagram" ? "" : `<h2 class="gallery-card-title">${escapeHtml(item.title)}</h2>`}
         <div class="gallery-card-user">
           ${renderAvatar(item)}
           <div>
@@ -256,8 +256,8 @@ function renderFeatured() {
       <img class="screen-backdrop" src="${escapeHtml(item.thumb)}" alt="" />
       <div class="screen-copy">
         <span class="screen-kicker">${currentLang === 'pt' ? 'EM DESTAQUE' : 'IN THE SPOTLIGHT'} · ${escapeHtml(getPlatformMeta(item.platform).label)}</span>
-        <h2>${escapeHtml(item.title)}</h2>
-        <p>${escapeHtml(item.creator)} · ${escapeHtml(formatDate(item.dateObj))}</p>
+        <h2>${escapeHtml(item.platform === "instagram" ? item.creator : item.title)}</h2>
+        <p>${item.platform === "instagram" ? "" : escapeHtml(item.creator) + " · "}${escapeHtml(formatDate(item.dateObj))}</p>
         <a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> ${currentLang === 'pt' ? 'Ver conteúdo' : 'Watch content'}</a>
       </div>
       <img class="screen-poster" src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.title)}" />
