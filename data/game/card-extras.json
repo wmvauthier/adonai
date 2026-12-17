@@ -101,6 +101,24 @@
         },
         "image": "../assets/cards/extras/ddg/60 - Headshot - Colecionável.png"
       }
+    ],
+    "TEC-PER-014": [
+      {
+        "name": {
+          "pt": "Arte alternativa",
+          "en": "Alternate art"
+        },
+        "image": "../assets/cards/extras/tec/14 - v2.png"
+      }
+    ],
+    "TEC-MIL-036": [
+      {
+        "name": {
+          "pt": "Serializada",
+          "en": "Serialized"
+        },
+        "image": "../assets/cards/extras/tec/36 - v2.png"
+      }
     ]
   }
 }
